@@ -82,6 +82,41 @@
 !
 ! acr.unruly.co: third-party automated content recognition and advertising-data endpoint associated with Unruly / Nexxen.
 ||acr.unruly.co^
+!
+! rpt-ads: reporting endpoint for advertising impressions on VIDAA (2026-11-11, issue #2).
+||rpt-ads.vidaahub.com^
+!
+! rsc-ads: advertising resource endpoint used by the VIDAA ad stack.
+||rsc-ads.vidaahub.com^
+!
+! rpt-mntz: reporting endpoint for monetization events.
+||rpt-mntz.vidaahub.com^
+!
+! rpt-mntz-azure: Azure-hosted monetization reporting endpoint.
+||rpt-mntz-azure.vidaahub.com^
+!
+! rsc-mntz: monetization resource endpoint.
+||rsc-mntz.vidaahub.com^
+!
+! monetization-ad-tracking.prod-eu-c.az.vidaahub.com: EU regional ad-tracking backend in the Azure production cell.
+||monetization-ad-tracking.prod-eu-c.az.vidaahub.com^
+!
+! monetization-tenant-ads.prod-eu-c.az.vidaahub.com: EU regional tenant ad-delivery backend.
+||monetization-tenant-ads.prod-eu-c.az.vidaahub.com^
+!
+! ads-portal-cdn.vidaatv.net: CDN for the VIDAA advertising portal assets.
+||ads-portal-cdn.vidaatv.net^
+!
+! hisense-beacons.xumo.com: Xumo telemetry beacons collected for Hisense devices.
+||hisense-beacons.xumo.com^
+!
+! hisense-lite-beacons.xumo.com: reduced Xumo beacon endpoint used by Hisense devices.
+||hisense-lite-beacons.xumo.com^
+!
+! recommend-ui.vidaahub.com: global recommendation-UI backend, the non-EU twin of the active
+! recommend-ui-eu rule. Left DISABLED because it can also serve launcher tiles and app artwork;
+! enable it only if you want maximum cleanup and accept slower or missing artwork.
+! ||recommend-ui.vidaahub.com^
 
 ! =====================================================================
 ! GROUP 2 — RECOMMENDATIONS / HOME FEEDS / CONTENT DISCOVERY
@@ -92,6 +127,21 @@
 !
 ! A possible side effect is an empty placeholder or a short delay while the launcher
 ! waits for a blocked request to time out before using cached or fallback data.
+!
+! PRIME VIDEO TRADE-OFF (reported 2026-11-09, issue #1):
+! Six rules in this group also break Prime Video on VIDAA: thumbnails and parts
+! of the Prime Video UI stop loading. The rules are kept ACTIVE on purpose,
+! because removing the launcher recommendation feeds is the main goal of this
+! list. If you use Prime Video, disable exactly these six rules:
+!   content-recommendation.hismarttv.com
+!   api-recommendation.hismarttv.com
+!   api-recommendation-eu.hismarttv.com
+!   api-recommendation-em.hismarttv.com
+!   detail-ui-eu.vidaahub.com
+!   recommend-ui-eu.vidaahub.com
+! YouTube and Netflix are not affected. A fork that disables only these six
+! rules keeps the rest of the cleanup intact:
+! https://github.com/Owen3H/Hisense-VIDAA-DNS-Clean-TV-Blocklist
 !
 ! recommender-launcher: inferred central recommendation service for the VIDAA launcher.
 ||recommender-launcher.hismarttv.com^
@@ -164,6 +214,19 @@
 !
 ! unified-ter-na: legacy endpoint historically associated with telemetry or event reporting in the NA region.
 ||unified-ter-na.hismarttv.com^
+!
+! unified-ter: telemetry/event reporting endpoint (global counterpart of unified-ter-na).
+||unified-ter.hismarttv.com^
+!
+! unified-exc: event-exchange endpoint paired with unified-ter.
+||unified-exc.hismarttv.com^
+!
+! tracking-vss: session and playback tracking for the VIDAA streaming service; does not carry the video stream itself.
+||tracking-vss.vidaahub.com^
+!
+! api-4know-eu: knowledge/search backend behind VIDAA suggestions. Left DISABLED because blocking
+! it may remove search suggestions and voice-query answers.
+! ||api-4know-eu.hismarttv.com^
 !
 ! api.us: legacy United States Hisense API endpoint retained from the original tested list.
 ||api.us.hismarttv.com^

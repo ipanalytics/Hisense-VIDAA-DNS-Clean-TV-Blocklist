@@ -73,9 +73,9 @@ The result on my TV:
 
 The extended list currently contains:
 
-- **137 active rules**
-- **43 documented but disabled rules**
-- **180 total domain rules**
+- **150 active rules**
+- **45 documented but disabled rules**
+- **195 total domain rules**
 
 `Blocked_Domains_AdGuard.txt` is the canonical list. Every rule has a nearby
 one-line annotation; descriptions explicitly distinguish inferred behaviour from
@@ -88,6 +88,27 @@ Regenerate and validate it after changes:
 awk -f scripts/generate-reference-blocklist.awk Blocked_Domains_AdGuard.txt > Blocked_Domains.txt
 bash scripts/validate-blocklists.sh
 ```
+
+## Prime Video trade-off
+
+Six rules in group 2 also break Prime Video on VIDAA: thumbnails and parts of the
+Prime Video UI stop loading (reported 2026-11-09, issue #1):
+
+- `content-recommendation.hismarttv.com`
+- `api-recommendation.hismarttv.com`
+- `api-recommendation-eu.hismarttv.com`
+- `api-recommendation-em.hismarttv.com`
+- `detail-ui-eu.vidaahub.com`
+- `recommend-ui-eu.vidaahub.com`
+
+They stay active on purpose: the clean home screen is the point of this list and
+the tested setup does not use Prime Video. If you do, disable exactly these six
+rules and keep everything else; YouTube and Netflix are unaffected.
+
+Two rules are documented but disabled, not defaults: `recommend-ui.vidaahub.com`
+(group 1) can also serve launcher tiles and app artwork, and
+`api-4know-eu.hismarttv.com` (group 3) can remove search suggestions and
+voice answers. Enable them only if you accept that cost.
 
 ## Functional groups
 
