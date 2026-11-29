@@ -548,7 +548,9 @@ vidaa-base-auth-eu.vidaahub.com
 
 //
 //tvmodules-vidaa: module manifests, packages, or remotely delivered VIDAA TV components.
-tvmodules-vidaa.vidaahub.com
+//Disabled by default: blocking it stops waipu.tv from launching on VIDAA (error W1, issue #3).
+//The host delivers app modules too, so losing it costs app startup, not just ads.
+// tvmodules-vidaa.vidaahub.com
 //
 //param-ui-eu: European UI parameters and remote interface configuration.
 param-ui-eu.vidaahub.com
@@ -638,7 +640,9 @@ geo-bas-eu.vidaahub.com
 
 //
 //m.media-amazon.com: Amazon media and image CDN used by Amazon content and potentially embedded promotional assets.
-m.media-amazon.com
+//Disabled by default: it is the artwork CDN, so blocking it leaves Prime Video without
+//thumbnails even with the six recommendation rules disabled (issue #4).
+// m.media-amazon.com
 //
 //hisense-0ba453d1.prod.partner.netflix.net: Hisense-specific Netflix partner integration endpoint for provisioning, certification, activation, metadata, or playback integration.
 hisense-0ba453d1.prod.partner.netflix.net

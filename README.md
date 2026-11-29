@@ -73,7 +73,7 @@ The result on my TV:
 
 The extended list currently contains:
 
-- **150 active rules**
+- **148 active rules**
 - **45 documented but disabled rules**
 - **195 total domain rules**
 
@@ -105,10 +105,17 @@ They stay active on purpose: the clean home screen is the point of this list and
 the tested setup does not use Prime Video. If you do, disable exactly these six
 rules and keep everything else; YouTube and Netflix are unaffected.
 
-Two rules are documented but disabled, not defaults: `recommend-ui.vidaahub.com`
-(group 1) can also serve launcher tiles and app artwork, and
-`api-4know-eu.hismarttv.com` (group 3) can remove search suggestions and
-voice answers. Enable them only if you accept that cost.
+Four rules are documented but disabled, not defaults. Two of them cost UI, two
+come from user reports of apps not starting:
+
+- `recommend-ui.vidaahub.com` (group 1) can also serve launcher tiles and app artwork.
+- `api-4know-eu.hismarttv.com` (group 3) can remove search suggestions and voice answers.
+- `m.media-amazon.com` is Amazon's artwork CDN. Blocking it leaves Prime Video without
+  thumbnails and profile pictures even when the six rules above are disabled (issue #4).
+- `tvmodules-vidaa.vidaahub.com` delivers app modules as well as TV components.
+  Blocking it stops `waipu.tv` from launching with error W1 (issue #3).
+
+Enable any of them only if you accept that cost; each is a single line in the list.
 
 ## Functional groups
 
